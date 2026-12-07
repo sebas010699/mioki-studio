@@ -1530,3 +1530,606 @@ body {
     right: 0.8rem;
   }
 }
+
+.mioki-header-actions {
+  align-items: center;
+  display: flex;
+  flex: 0 0 auto;
+  gap: 0.65rem;
+}
+
+.mioki-cart-button {
+  align-items: center;
+  background: transparent;
+  border: 1px solid rgb(81 30 42 / 24%);
+  border-radius: 999px;
+  color: var(--mioki-burgundy);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 750;
+  gap: 0.55rem;
+  padding: 0.66rem 0.9rem;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.mioki-cart-button:hover {
+  background: var(--mioki-burgundy);
+  border-color: var(--mioki-burgundy);
+  color: var(--mioki-cream);
+}
+
+.mioki-cart-button > svg {
+  height: 1.05rem;
+  width: 1.05rem;
+}
+
+.mioki-cart-count {
+  align-items: center;
+  background: var(--mioki-burgundy);
+  border-radius: 50%;
+  color: var(--mioki-cream);
+  display: inline-flex;
+  font-size: 0.65rem;
+  height: 1.3rem;
+  justify-content: center;
+  min-width: 1.3rem;
+  padding-inline: 0.2rem;
+}
+
+.mioki-cart-button:hover .mioki-cart-count {
+  background: var(--mioki-gold);
+  color: var(--mioki-burgundy-deep);
+}
+
+.mioki-cart-button:focus-visible,
+.mioki-category-filters button:focus-visible,
+.mioki-store-card button:focus-visible,
+.mioki-cart-drawer button:focus-visible,
+.mioki-cart-drawer a:focus-visible {
+  outline: 2px solid #a64e5b;
+  outline-offset: 3px;
+}
+
+.mioki-catalog-toolbar {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  justify-content: space-between;
+  margin-bottom: 1.8rem;
+}
+
+.mioki-catalog-toolbar > p {
+  color: var(--mioki-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.mioki-category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.mioki-category-filters button {
+  background: transparent;
+  border: 1px solid rgb(81 30 42 / 22%);
+  border-radius: 999px;
+  color: var(--mioki-burgundy);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.68rem;
+  padding: 0.58rem 0.85rem;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.mioki-category-filters button:hover,
+.mioki-category-filters button.is-selected {
+  background: var(--mioki-burgundy);
+  border-color: var(--mioki-burgundy);
+  color: var(--mioki-cream);
+}
+
+.mioki-store-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.mioki-store-card {
+  background: #fffaf3;
+  min-width: 0;
+  transition:
+    box-shadow 220ms ease,
+    transform 220ms ease;
+}
+
+.mioki-store-card:hover {
+  box-shadow: 0 18px 40px rgb(73 51 41 / 12%);
+  transform: translateY(-4px);
+}
+
+.mioki-store-image {
+  aspect-ratio: 1 / 1;
+  background: var(--mioki-pink-light);
+  overflow: hidden;
+  position: relative;
+}
+
+.mioki-store-image img {
+  height: 100%;
+  object-fit: cover;
+  transition: transform 650ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  width: 100%;
+}
+
+.mioki-store-card:hover .mioki-store-image img {
+  transform: scale(1.045);
+}
+
+.mioki-store-image > span {
+  background: rgb(251 245 235 / 94%);
+  color: var(--mioki-burgundy);
+  font-size: 0.58rem;
+  font-weight: 800;
+  left: 0.75rem;
+  letter-spacing: 0.12em;
+  padding: 0.45rem 0.6rem;
+  position: absolute;
+  text-transform: uppercase;
+  top: 0.75rem;
+}
+
+.mioki-store-card-copy {
+  display: flex;
+  flex-direction: column;
+  min-height: 13.5rem;
+  padding: 1.1rem;
+}
+
+.mioki-store-card-copy h3 {
+  color: var(--mioki-burgundy);
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 1.5vw, 1.45rem);
+  line-height: 1.15;
+  margin: 0;
+}
+
+.mioki-store-card-copy > div > p {
+  color: var(--mioki-muted);
+  font-size: 0.76rem;
+  line-height: 1.6;
+  margin: 0.5rem 0 0;
+  min-height: 2.45rem;
+}
+
+.mioki-price-note {
+  color: #875860;
+  font-size: 0.65rem;
+  font-weight: 700;
+  margin: 0.8rem 0;
+}
+
+.mioki-store-card-copy > button {
+  align-items: center;
+  background: var(--mioki-burgundy);
+  border: 0;
+  color: var(--mioki-cream);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 750;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: auto;
+  padding: 0.8rem 0.7rem;
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.mioki-store-card-copy > button:hover {
+  background: #71323e;
+  transform: translateY(-1px);
+}
+
+.mioki-store-card-copy > button svg {
+  height: 0.95rem;
+  width: 0.95rem;
+}
+
+.mioki-catalog-note {
+  color: var(--mioki-muted);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  margin: 1.2rem 0 0;
+  text-align: right;
+}
+
+.mioki-cart-layer {
+  --mioki-cream: #fbf5eb;
+  --mioki-pink-light: #f5e1e2;
+  --mioki-burgundy: #511e2a;
+  --mioki-burgundy-deep: #3d1720;
+  --mioki-muted: #806d67;
+  --mioki-gold: #e2b665;
+  inset: 0;
+  pointer-events: none;
+  position: fixed;
+  visibility: hidden;
+  z-index: 100;
+}
+
+.mioki-cart-layer.is-open {
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.mioki-cart-backdrop {
+  background: rgb(35 17 20 / 54%);
+  border: 0;
+  cursor: pointer;
+  inset: 0;
+  opacity: 0;
+  position: absolute;
+  transition: opacity 260ms ease;
+  width: 100%;
+}
+
+.mioki-cart-layer.is-open .mioki-cart-backdrop {
+  opacity: 1;
+}
+
+.mioki-cart-drawer {
+  background: var(--mioki-cream, #fbf5eb);
+  box-shadow: -1rem 0 3rem rgb(35 17 20 / 15%);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin-left: auto;
+  max-width: 100%;
+  outline: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+  transform: translateX(102%);
+  transition: transform 300ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  width: min(31rem, 100%);
+}
+
+.mioki-cart-layer.is-open .mioki-cart-drawer {
+  transform: translateX(0);
+}
+
+.mioki-cart-heading {
+  align-items: center;
+  border-bottom: 1px solid rgb(81 30 42 / 13%);
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: space-between;
+  padding: 1.35rem 1.5rem;
+}
+
+.mioki-cart-heading p {
+  color: #9a5c62;
+  font-size: 0.57rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  margin: 0 0 0.35rem;
+}
+
+.mioki-cart-heading h2 {
+  color: var(--mioki-burgundy);
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+.mioki-cart-heading h2 span {
+  color: var(--mioki-muted);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+}
+
+.mioki-cart-heading > button,
+.mioki-cart-line-heading > button {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--mioki-burgundy);
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  padding: 0.45rem;
+}
+
+.mioki-cart-heading > button svg {
+  height: 1.3rem;
+  width: 1.3rem;
+}
+
+.mioki-cart-warning {
+  background: #fff0d9;
+  color: #6b3f24;
+  font-size: 0.75rem;
+  margin: 1rem 1.5rem 0;
+  padding: 0.75rem;
+}
+
+.mioki-cart-empty {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+}
+
+.mioki-cart-empty > svg {
+  color: #9a5c62;
+  height: 2.2rem;
+  width: 2.2rem;
+}
+
+.mioki-cart-empty h3 {
+  color: var(--mioki-burgundy);
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 500;
+  margin: 1rem 0 0.4rem;
+}
+
+.mioki-cart-empty p {
+  color: var(--mioki-muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 17rem;
+}
+
+.mioki-cart-empty a {
+  background: var(--mioki-burgundy);
+  border: 0;
+  color: var(--mioki-cream);
+  font-size: 0.72rem;
+  font-weight: 750;
+  margin-top: 1.5rem;
+  padding: 0.85rem 1.2rem;
+  text-decoration: none;
+}
+
+.mioki-cart-lines {
+  flex: 1;
+  list-style: none;
+  margin: 0;
+  overflow: auto;
+  padding: 0 1.5rem;
+}
+
+.mioki-cart-lines > li {
+  border-bottom: 1px solid rgb(81 30 42 / 13%);
+  display: flex;
+  gap: 1rem;
+  padding: 1.15rem 0;
+}
+
+.mioki-cart-lines > li > img {
+  background: var(--mioki-pink-light);
+  flex: 0 0 auto;
+  height: 6rem;
+  object-fit: cover;
+  width: 6rem;
+}
+
+.mioki-cart-line-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mioki-cart-line-heading {
+  align-items: flex-start;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.mioki-cart-line-heading p {
+  color: #9a5c62;
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  margin: 0 0 0.25rem;
+  text-transform: uppercase;
+}
+
+.mioki-cart-line-heading h3 {
+  color: var(--mioki-burgundy);
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.mioki-cart-line-heading > button {
+  color: var(--mioki-muted);
+}
+
+.mioki-cart-line-heading > button:hover {
+  color: var(--mioki-burgundy);
+}
+
+.mioki-cart-line-heading > button svg {
+  height: 1rem;
+  width: 1rem;
+}
+
+.mioki-cart-price {
+  color: var(--mioki-muted);
+  font-size: 0.68rem;
+  margin-top: 0.35rem;
+}
+
+.mioki-quantity-control {
+  align-items: center;
+  border: 1px solid rgb(81 30 42 / 20%);
+  display: inline-flex;
+  justify-content: space-between;
+  margin-top: auto;
+  max-width: 7rem;
+}
+
+.mioki-quantity-control button {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--mioki-burgundy);
+  cursor: pointer;
+  display: inline-flex;
+  height: 1.9rem;
+  justify-content: center;
+  width: 2rem;
+}
+
+.mioki-quantity-control button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.mioki-quantity-control button svg {
+  height: 0.75rem;
+  width: 0.75rem;
+}
+
+.mioki-quantity-control > span {
+  color: var(--mioki-burgundy);
+  font-size: 0.75rem;
+  min-width: 1.5rem;
+  text-align: center;
+}
+
+.mioki-cart-footer {
+  background: #fffaf3;
+  border-top: 1px solid rgb(81 30 42 / 13%);
+  flex: 0 0 auto;
+  padding: 1.2rem 1.5rem calc(1.2rem + env(safe-area-inset-bottom));
+}
+
+.mioki-cart-footer > p {
+  color: var(--mioki-muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  margin: 0 0 0.9rem;
+}
+
+.mioki-cart-footer > a {
+  align-items: center;
+  background: var(--mioki-burgundy);
+  color: var(--mioki-cream);
+  display: flex;
+  font-size: 0.73rem;
+  font-weight: 750;
+  justify-content: space-between;
+  padding: 1rem 1.1rem;
+  text-decoration: none;
+  transition: background 180ms ease;
+}
+
+.mioki-cart-footer > a:hover {
+  background: #71323e;
+}
+
+.mioki-cart-footer > a svg {
+  height: 1rem;
+  width: 1rem;
+}
+
+.mioki-cart-footer > span {
+  color: var(--mioki-muted);
+  display: block;
+  font-size: 0.62rem;
+  margin-top: 0.65rem;
+  text-align: center;
+}
+
+@media (max-width: 1000px) {
+  .mioki-store-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .mioki-header-actions {
+    gap: 0.4rem;
+  }
+
+  .mioki-cart-button {
+    font-size: 0.68rem;
+    gap: 0.4rem;
+    padding: 0.6rem 0.7rem;
+  }
+
+  .mioki-catalog-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mioki-catalog-note {
+    text-align: left;
+  }
+}
+
+@media (max-width: 420px) {
+  .mioki-header-actions {
+    flex: 1 0 100%;
+    justify-content: space-between;
+    order: 4;
+  }
+
+  .mioki-header-cta,
+  .mioki-cart-button {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .mioki-store-grid {
+    gap: 0.7rem;
+  }
+
+  .mioki-store-card-copy {
+    min-height: 14.8rem;
+    padding: 0.75rem;
+  }
+
+  .mioki-store-card-copy h3 {
+    font-size: 1.05rem;
+  }
+
+  .mioki-store-card-copy > div > p {
+    font-size: 0.68rem;
+  }
+
+  .mioki-store-card-copy > button {
+    font-size: 0.6rem;
+    padding-inline: 0.45rem;
+  }
+
+  .mioki-price-note {
+    font-size: 0.6rem;
+    line-height: 1.35;
+  }
+}

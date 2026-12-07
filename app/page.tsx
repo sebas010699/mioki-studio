@@ -1,36 +1,17 @@
-import { ArrowDownRight, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowDownRight, ArrowRight, ArrowUpRight, ShoppingBag } from 'lucide-react'
 import Image from 'next/image'
 
 import { INSTAGRAM_URL, whatsappLink } from '@/lib/contact'
 import { InstagramIcon, WhatsAppIcon } from '@/lib/social-icons'
 import { siteAsset } from '@/lib/site'
+import {
+  MiokiCartButton,
+  MiokiProductCatalog,
+} from '@/components/mioki-shop'
 
 const instagramUrl = INSTAGRAM_URL
 const whatsappUrl = whatsappLink('Hola, vi Mioki 3D y quisiera información sobre sus productos.')
 const logoImage = '/images/brand/mioki-logo.png'
-const seasonalProducts = [
-  {
-    name: 'Set navideño',
-    category: 'Home & office',
-    image: '/images/products/set-navideno.png',
-    alt: 'Set navideño con figuras decorativas de jengibre, árbol y Santa',
-    message: 'Hola, quiero conocer más sobre el set navideño de Mioki 3D.',
-  },
-  {
-    name: 'Árboles decorativos',
-    category: 'Decoración',
-    image: '/images/products/arboles-navidenos.png',
-    alt: 'Dos árboles decorativos verdes con estrellas doradas',
-    message: 'Hola, quiero conocer más sobre los árboles decorativos de Mioki 3D.',
-  },
-  {
-    name: 'Mini colección navideña',
-    category: 'Accesorios',
-    image: '/images/products/coleccion-navidad.png',
-    alt: 'Colección de pequeñas figuras navideñas para decorar',
-    message: 'Hola, quiero conocer más sobre la mini colección navideña de Mioki 3D.',
-  },
-]
 const features = [
   {
     number: '01',
@@ -70,15 +51,18 @@ export default function HomePage() {
 
         <nav className="mioki-nav" aria-label="Navegación principal">
           <a href="#universo">La marca</a>
-          <a href="#catalogo">Producto</a>
+          <a href="#catalogo">Tienda</a>
           <a href="#contacto">Contacto</a>
         </nav>
 
-        <a className="mioki-header-cta" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-          <WhatsAppIcon />
-          <span>Hablemos</span>
-          <ArrowUpRight aria-hidden="true" />
-        </a>
+        <div className="mioki-header-actions">
+          <MiokiCartButton />
+          <a className="mioki-header-cta" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+            <WhatsAppIcon />
+            <span>Hablemos</span>
+            <ArrowUpRight aria-hidden="true" />
+          </a>
+        </div>
       </header>
 
       <section id="inicio" className="mioki-hero">
@@ -96,10 +80,10 @@ export default function HomePage() {
             Objetos que resuelven necesidades cotidianas ✨
           </p>
           <div className="mioki-hero-actions mioki-enter mioki-enter-4">
-            <a className="mioki-button mioki-button-dark" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-              <WhatsAppIcon />
-              Escríbenos por WhatsApp
-              <ArrowUpRight aria-hidden="true" />
+            <a className="mioki-button mioki-button-dark" href="#catalogo">
+              <ShoppingBag aria-hidden="true" />
+              Explorar productos
+              <ArrowDownRight aria-hidden="true" />
             </a>
             <a
               className="mioki-button mioki-button-outline"
@@ -167,47 +151,15 @@ export default function HomePage() {
       <section id="catalogo" className="mioki-gallery mioki-product-showcase" aria-labelledby="mioki-gallery-title">
         <div className="mioki-gallery-heading">
           <div>
-            <p className="mioki-section-label">IDEAS DE TEMPORADA</p>
+            <p className="mioki-section-label">OBJETOS PARA TU DÍA A DÍA</p>
             <h2 id="mioki-gallery-title">
-              Detalles que
+              Elige tus
               <br />
-              llenan de <em>magia.</em>
+              favoritos <em>Mioki.</em>
             </h2>
           </div>
-          <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="mioki-text-link">
-            Conoce más en Instagram
-            <ArrowUpRight aria-hidden="true" />
-          </a>
         </div>
-        <div className="mioki-seasonal-grid">
-          {seasonalProducts.map((product) => (
-            <article key={product.name} className="mioki-seasonal-card">
-              <div className="mioki-seasonal-image">
-                <Image
-                  src={siteAsset(product.image)}
-                  alt={product.alt}
-                  width={823}
-                  height={577}
-                  sizes="(max-width: 760px) 100vw, 33vw"
-                />
-                <span className="mioki-product-tag">{product.category}</span>
-              </div>
-              <div className="mioki-seasonal-copy">
-                <h3>{product.name}</h3>
-                <a
-                  href={whatsappLink(product.message)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Consultar por ${product.name} en WhatsApp`}
-                >
-                  <WhatsAppIcon />
-                  <span>Consultar producto</span>
-                  <ArrowUpRight aria-hidden="true" />
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
+        <MiokiProductCatalog />
       </section>
 
       <section className="mioki-details">
