@@ -15,6 +15,15 @@
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
+@keyframes mioki-image-breathe {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.04);
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -24,14 +33,1500 @@ body {
   color: var(--color-ink);
 }
 
+.mioki-page {
+  --mioki-cream: #fbf5eb;
+  --mioki-pink: #e9c8ce;
+  --mioki-pink-light: #f5e1e2;
+  --mioki-burgundy: #511e2a;
+  --mioki-burgundy-deep: #3d1720;
+  --mioki-brown: #39261c;
+  --mioki-muted: #806d67;
+  --mioki-gold: #e2b665;
+  background: var(--mioki-cream);
+  color: var(--mioki-brown);
+  font-family: var(--font-sans);
+}
+
+.mioki-header {
+  align-items: center;
+  display: flex;
+  gap: 2rem;
+  justify-content: space-between;
+  margin-inline: auto;
+  max-width: 1440px;
+  padding: 1.1rem clamp(1.25rem, 5vw, 5rem);
+}
+
+.mioki-brand,
+.mioki-footer-brand {
+  align-items: center;
+  color: var(--mioki-burgundy);
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 0.65rem;
+  text-decoration: none;
+}
+
+.mioki-brand-logo {
+  border-radius: 50%;
+  height: 3.5rem;
+  object-fit: cover;
+  width: 3.5rem;
+}
+
+.mioki-brand strong {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 900;
+  letter-spacing: -0.07em;
+  line-height: 1;
+}
+
+.mioki-brand small,
+.mioki-footer-brand small {
+  display: block;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  margin-top: 0.35rem;
+}
+
+.mioki-nav {
+  align-items: center;
+  display: flex;
+  gap: clamp(1rem, 3vw, 2.75rem);
+}
+
+.mioki-nav a,
+.mioki-text-link {
+  color: var(--mioki-burgundy);
+  font-size: 0.8rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.mioki-nav a:hover,
+.mioki-text-link:hover {
+  color: #a64e5b;
+}
+
+.mioki-header-cta,
+.mioki-button,
+.mioki-contact-instagram {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.7rem;
+  text-decoration: none;
+}
+
+.mioki-header-cta {
+  background: var(--mioki-burgundy);
+  border-radius: 999px;
+  color: var(--mioki-cream);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.72rem 1.1rem;
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.mioki-header-cta:hover {
+  background: #71323e;
+  transform: translateY(-2px);
+}
+
+.mioki-header-cta svg:first-child {
+  height: 1.15rem;
+  width: 1.15rem;
+}
+
+.mioki-header-cta svg:last-child,
+.mioki-button > svg:last-child {
+  height: 0.95rem;
+  width: 0.95rem;
+}
+
+.mioki-hero {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  margin: 0 clamp(0.75rem, 2.5vw, 2.5rem);
+  min-height: min(680px, calc(100svh - 90px));
+}
+
+.mioki-hero-copy {
+  align-items: flex-start;
+  background: var(--mioki-pink);
+  border-radius: 1.6rem 0.35rem 0.35rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2.2rem, 6vw, 6rem);
+}
+
+.mioki-eyebrow,
+.mioki-section-label {
+  color: #86505a;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.19em;
+  line-height: 1.5;
+}
+
+.mioki-eyebrow {
+  align-items: center;
+  display: flex;
+  gap: 0.7rem;
+}
+
+.mioki-eyebrow span {
+  background: #a75e69;
+  border-radius: 50%;
+  height: 0.45rem;
+  width: 0.45rem;
+}
+
+.mioki-hero h1,
+.mioki-intro h2,
+.mioki-feature-copy h2,
+.mioki-details h2,
+.mioki-contact h2 {
+  color: var(--mioki-burgundy);
+  font-size: clamp(3.2rem, 7.2vw, 7.2rem);
+  font-weight: 900;
+  letter-spacing: -0.078em;
+  line-height: 0.88;
+  margin: 1.4rem 0 0;
+}
+
+.mioki-hero h1 em,
+.mioki-intro h2 em,
+.mioki-feature-copy h2 em,
+.mioki-details h2 em,
+.mioki-contact h2 em {
+  color: #9c4d58;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.08em;
+}
+
+.mioki-hero-description {
+  color: #6d4c4d;
+  font-size: clamp(1rem, 1.45vw, 1.2rem);
+  line-height: 1.8;
+  margin: 1.7rem 0 0;
+  max-width: 29rem;
+}
+
+.mioki-hero-actions,
+.mioki-contact-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 2rem;
+}
+
+.mioki-button {
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 750;
+  justify-content: center;
+  padding: 0.95rem 1.2rem;
+  transition:
+    background 180ms ease,
+    box-shadow 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.mioki-button:hover {
+  box-shadow: 0 9px 24px rgb(61 23 32 / 14%);
+  transform: translateY(-2px);
+}
+
+.mioki-button svg {
+  height: 1.1rem;
+  width: 1.1rem;
+}
+
+.mioki-button-dark {
+  background: var(--mioki-burgundy);
+  color: var(--mioki-cream);
+}
+
+.mioki-button-dark:hover {
+  background: #71323e;
+}
+
+.mioki-button-outline {
+  border: 1px solid rgb(81 30 42 / 25%);
+  color: var(--mioki-burgundy);
+}
+
+.mioki-button-outline:hover {
+  background: rgb(255 250 242 / 55%);
+}
+
+.mioki-social-note {
+  color: #785d59;
+  font-size: 0.75rem;
+  margin-top: 1.8rem;
+}
+
+.mioki-social-note a {
+  color: var(--mioki-burgundy);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.mioki-hero-art {
+  align-items: center;
+  background: var(--mioki-burgundy);
+  border-radius: 0.35rem 1.6rem 1.6rem 0.35rem;
+  display: flex;
+  justify-content: center;
+  min-height: 34rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.mioki-hero-photo {
+  animation: mioki-image-enter 1.1s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  object-position: center;
+  position: absolute;
+  width: 100%;
+}
+
+.mioki-hero-art::before {
+  background-image: radial-gradient(rgb(255 246 230 / 24%) 0.8px, transparent 0.8px);
+  background-size: 19px 19px;
+  content: '';
+  inset: 0;
+  mask-image: linear-gradient(135deg, black, transparent 80%);
+  opacity: 0.4;
+  position: absolute;
+  z-index: 1;
+}
+
+.mioki-hero-art::after {
+  background: linear-gradient(180deg, rgb(29 12 16 / 32%), transparent 36%, rgb(29 12 16 / 48%));
+  content: '';
+  inset: 0;
+  position: absolute;
+  z-index: 1;
+}
+
+.mioki-art-kicker {
+  color: rgb(255 246 230 / 65%);
+  font-size: 0.6rem;
+  font-weight: 750;
+  left: 2rem;
+  letter-spacing: 0.22em;
+  position: absolute;
+  top: 2rem;
+  z-index: 2;
+}
+
+.mioki-art-orbit {
+  border: 1px solid rgb(255 239 217 / 18%);
+  border-radius: 50%;
+  height: min(70vw, 35rem);
+  position: absolute;
+  transform: rotate(-28deg);
+  width: min(45vw, 24rem);
+  z-index: 2;
+}
+
+.mioki-art-orbit-two {
+  animation: mioki-orbit 42s linear infinite;
+}
+
+.mioki-art-orbit-one {
+  animation: mioki-orbit-reverse 54s linear infinite;
+  height: min(64vw, 31rem);
+  transform: rotate(38deg);
+  width: min(37vw, 20rem);
+}
+
+.mioki-photo-note {
+  background: var(--mioki-cream);
+  border-radius: 0.75rem;
+  box-shadow: 0 1rem 2.5rem rgb(24 9 13 / 28%);
+  color: var(--mioki-burgundy);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.9rem 1.15rem;
+  position: absolute;
+  right: 1.5rem;
+  top: 1.5rem;
+  z-index: 2;
+}
+
+.mioki-photo-note span {
+  font-size: 0.53rem;
+  font-weight: 800;
+  letter-spacing: 0.19em;
+}
+
+.mioki-photo-note strong {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.mioki-art-star {
+  color: var(--mioki-gold);
+  position: absolute;
+  z-index: 2;
+}
+
+.mioki-art-star-one {
+  font-size: 3.3rem;
+  right: 15%;
+  top: 23%;
+}
+
+.mioki-art-star-two {
+  bottom: 23%;
+  font-size: 2.2rem;
+  left: 14%;
+  z-index: 2;
+}
+
+.mioki-art-caption {
+  bottom: 1.8rem;
+  color: rgb(255 246 230 / 76%);
+  display: flex;
+  font-size: 0.62rem;
+  justify-content: space-between;
+  left: 2rem;
+  letter-spacing: 0.09em;
+  position: absolute;
+  right: 2rem;
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+.mioki-intro {
+  align-items: end;
+  display: grid;
+  gap: 3rem;
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 0.75fr);
+  margin-inline: auto;
+  max-width: 1280px;
+  padding: clamp(5rem, 11vw, 9rem) clamp(1.5rem, 6vw, 6rem);
+}
+
+.mioki-intro .mioki-section-label,
+.mioki-details .mioki-section-label {
+  color: #9a5c62;
+}
+
+.mioki-intro h2,
+.mioki-details h2 {
+  font-size: clamp(2.7rem, 5.2vw, 5rem);
+  line-height: 0.96;
+  margin-top: 1.25rem;
+}
+
+.mioki-intro-copy {
+  padding-bottom: 0.35rem;
+}
+
+.mioki-category-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.2rem;
+}
+
+.mioki-category-tags span {
+  border: 1px solid rgb(81 30 42 / 22%);
+  border-radius: 999px;
+  color: var(--mioki-burgundy);
+  font-size: 0.68rem;
+  font-weight: 750;
+  padding: 0.6rem 0.8rem;
+}
+
+.mioki-intro-copy > p,
+.mioki-feature-copy > p:not(.mioki-section-label) {
+  color: var(--mioki-muted);
+  font-size: 0.98rem;
+  line-height: 1.85;
+}
+
+.mioki-text-link {
+  align-items: center;
+  border-bottom: 1px solid rgb(81 30 42 / 35%);
+  display: inline-flex;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding-bottom: 0.35rem;
+}
+
+.mioki-text-link svg {
+  height: 0.95rem;
+  width: 0.95rem;
+}
+
+.mioki-feature-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  margin-inline: clamp(0.75rem, 2.5vw, 2.5rem);
+  min-height: 36rem;
+}
+
+.mioki-feature-visual {
+  align-items: center;
+  background: var(--mioki-pink-light);
+  display: flex;
+  justify-content: center;
+  min-height: 30rem;
+  overflow: hidden;
+  padding: clamp(2rem, 5vw, 4rem);
+  position: relative;
+}
+
+.mioki-feature-image-frame {
+  background: #e7c9b4;
+  height: min(30rem, 38vw);
+  min-height: 22rem;
+  overflow: hidden;
+  position: relative;
+  transform: rotate(-3deg);
+  width: min(27rem, 75%);
+}
+
+.mioki-feature-image-frame::after {
+  background: linear-gradient(180deg, transparent 58%, rgb(29 12 16 / 42%));
+  content: '';
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.mioki-feature-photo {
+  height: 100%;
+  object-fit: cover;
+  transition: transform 650ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  width: 100%;
+}
+
+.mioki-feature-image-frame:hover .mioki-feature-photo {
+  transform: scale(1.055);
+}
+
+.mioki-feature-stamp {
+  background: var(--mioki-burgundy);
+  border-radius: 50%;
+  bottom: 1.5rem;
+  color: var(--mioki-cream);
+  display: grid;
+  font-size: 0.6rem;
+  font-weight: 850;
+  height: 4.5rem;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  place-content: center;
+  position: absolute;
+  right: 1.5rem;
+  text-align: center;
+  transform: rotate(3deg);
+  width: 4.5rem;
+  z-index: 1;
+}
+
+.mioki-feature-side-note {
+  bottom: 2rem;
+  color: #754d47;
+  font-size: 0.58rem;
+  font-weight: 800;
+  left: 1.5rem;
+  letter-spacing: 0.2em;
+  position: absolute;
+  writing-mode: vertical-rl;
+  z-index: 1;
+}
+
+.mioki-feature-copy {
+  align-items: flex-start;
+  background: var(--mioki-burgundy);
+  color: var(--mioki-cream);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2.5rem, 7vw, 6.5rem);
+}
+
+.mioki-feature-copy .mioki-section-label {
+  color: var(--mioki-gold);
+}
+
+.mioki-feature-copy h2 {
+  color: var(--mioki-cream);
+  font-size: clamp(3.2rem, 6vw, 6.3rem);
+  margin-top: 1.3rem;
+}
+
+.mioki-feature-copy h2 em {
+  color: #edc3c6;
+}
+
+.mioki-feature-copy > p:not(.mioki-section-label) {
+  color: rgb(251 245 235 / 72%);
+  margin-top: 1.4rem;
+  max-width: 29rem;
+}
+
+.mioki-button-light {
+  background: var(--mioki-cream);
+  color: var(--mioki-burgundy);
+  margin-top: 1.2rem;
+}
+
+.mioki-button-light:hover {
+  background: #f5e1e2;
+}
+
+.mioki-gallery {
+  margin-inline: auto;
+  max-width: 1280px;
+  padding: clamp(5rem, 9vw, 8rem) clamp(1.5rem, 6vw, 6rem);
+}
+
+.mioki-gallery-heading {
+  align-items: end;
+  display: flex;
+  gap: 2rem;
+  justify-content: space-between;
+  margin-bottom: 2.4rem;
+}
+
+.mioki-gallery-heading h2 {
+  color: var(--mioki-burgundy);
+  font-size: clamp(2.7rem, 5.2vw, 5rem);
+  font-weight: 900;
+  letter-spacing: -0.078em;
+  line-height: 0.96;
+  margin-top: 1.25rem;
+}
+
+.mioki-gallery-heading h2 em {
+  color: #9c4d58;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.08em;
+}
+
+.mioki-gallery-heading > .mioki-text-link {
+  flex: 0 0 auto;
+  margin-bottom: 0.35rem;
+}
+
+.mioki-seasonal-grid {
+  display: grid;
+  gap: 1.1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.mioki-seasonal-card {
+  animation: mioki-card-arrive 700ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  background: var(--mioki-pink-light);
+  min-width: 0;
+  overflow: hidden;
+  transition:
+    box-shadow 220ms ease,
+    transform 220ms ease;
+}
+
+.mioki-seasonal-card:hover {
+  box-shadow: 0 18px 40px rgb(73 51 41 / 12%);
+  transform: translateY(-4px);
+}
+
+.mioki-seasonal-image {
+  aspect-ratio: 1.2;
+  background: #e7c9b4;
+  overflow: hidden;
+  position: relative;
+}
+
+.mioki-seasonal-image img {
+  animation: mioki-image-breathe 14s ease-in-out infinite alternate;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 650ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  width: 100%;
+}
+
+.mioki-seasonal-card:hover .mioki-seasonal-image img {
+  animation-play-state: paused;
+  transform: scale(1.045);
+}
+
+.mioki-seasonal-card:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.mioki-seasonal-card:nth-child(3) {
+  animation-delay: 240ms;
+}
+
+.mioki-seasonal-image .mioki-product-tag {
+  left: 1rem;
+  top: 1rem;
+}
+
+.mioki-seasonal-copy {
+  align-items: center;
+  display: flex;
+  gap: 0.8rem;
+  justify-content: space-between;
+  padding: 1rem;
+}
+
+.mioki-seasonal-copy h3 {
+  color: var(--mioki-burgundy);
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 1.7vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.mioki-seasonal-copy a {
+  align-items: center;
+  background: var(--mioki-burgundy);
+  border-radius: 999px;
+  color: var(--mioki-cream);
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: 0.68rem;
+  font-weight: 750;
+  gap: 0.4rem;
+  justify-content: center;
+  padding: 0.65rem 0.8rem;
+  text-decoration: none;
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.mioki-seasonal-copy a:hover {
+  background: #71323e;
+  transform: translateY(-2px);
+}
+
+.mioki-seasonal-copy a svg {
+  height: 1rem;
+  width: 1rem;
+}
+
+.mioki-category-nav {
+  border-bottom: 1px solid rgb(81 30 42 / 18%);
+  border-top: 1px solid rgb(81 30 42 / 18%);
+  display: flex;
+  gap: 0.65rem;
+  margin-bottom: 2.5rem;
+  overflow-x: auto;
+  padding: 0.85rem 0;
+  scrollbar-width: thin;
+}
+
+.mioki-category-nav a {
+  align-items: center;
+  border: 1px solid rgb(81 30 42 / 18%);
+  border-radius: 999px;
+  color: var(--mioki-burgundy);
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  font-weight: 750;
+  gap: 0.5rem;
+  padding: 0.65rem 0.9rem;
+  text-decoration: none;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.mioki-category-nav a:hover {
+  background: var(--mioki-burgundy);
+  color: var(--mioki-cream);
+  transform: translateY(-2px);
+}
+
+.mioki-category-nav a span {
+  font-size: 0.62rem;
+  opacity: 0.7;
+}
+
+.mioki-category {
+  scroll-margin-top: 1.5rem;
+}
+
+.mioki-category + .mioki-category {
+  margin-top: 3.5rem;
+}
+
+.mioki-category-heading {
+  align-items: baseline;
+  border-bottom: 1px solid rgb(81 30 42 / 18%);
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 0.7rem;
+}
+
+.mioki-category-heading h3 {
+  color: var(--mioki-burgundy);
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+
+.mioki-category-heading > span {
+  color: var(--mioki-muted);
+  font-size: 0.72rem;
+}
+
+.mioki-gallery-grid {
+  display: grid;
+  gap: 1.1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.mioki-gallery-card {
+  min-width: 0;
+}
+
+.mioki-gallery-image {
+  aspect-ratio: 4 / 5;
+  background: var(--mioki-pink-light);
+  overflow: hidden;
+  position: relative;
+}
+
+.mioki-gallery-image img {
+  height: 100%;
+  object-fit: cover;
+  transition: transform 650ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  width: 100%;
+}
+
+.mioki-gallery-card:hover .mioki-gallery-image img,
+.mioki-gallery-card:focus-within .mioki-gallery-image img {
+  transform: scale(1.055);
+}
+
+.mioki-product-tag {
+  background: var(--mioki-cream);
+  border-radius: 999px;
+  color: var(--mioki-burgundy);
+  font-size: 0.58rem;
+  font-weight: 800;
+  left: 0.6rem;
+  padding: 0.45rem 0.6rem;
+  position: absolute;
+  top: 0.6rem;
+}
+
+.mioki-product-info {
+  padding: 0.85rem 0.1rem 0;
+}
+
+.mioki-product-metal {
+  color: #9c4d58;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.mioki-product-info h4 {
+  color: var(--mioki-burgundy);
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-top: 0.3rem;
+}
+
+.mioki-product-description {
+  color: var(--mioki-muted);
+  font-size: 0.73rem;
+  line-height: 1.55;
+  margin-top: 0.4rem;
+  min-height: 2.25rem;
+}
+
+.mioki-product-buy-row {
+  align-items: center;
+  border-top: 1px solid rgb(81 30 42 / 14%);
+  display: flex;
+  gap: 0.5rem;
+  justify-content: space-between;
+  margin-top: 0.75rem;
+  padding-top: 0.7rem;
+}
+
+.mioki-product-buy-row > strong {
+  color: var(--mioki-burgundy);
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+.mioki-product-buy-row a {
+  align-items: center;
+  background: var(--mioki-burgundy);
+  border-radius: 999px;
+  color: var(--mioki-cream);
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: 0.66rem;
+  font-weight: 750;
+  gap: 0.35rem;
+  justify-content: center;
+  padding: 0.55rem 0.65rem;
+  text-decoration: none;
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.mioki-product-buy-row a:hover {
+  background: #71323e;
+  transform: translateY(-2px);
+}
+
+.mioki-product-buy-row a svg {
+  height: 0.9rem;
+  width: 0.9rem;
+}
+
+.mioki-details {
+  align-items: start;
+  display: grid;
+  gap: clamp(2rem, 8vw, 8rem);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  margin-inline: auto;
+  max-width: 1280px;
+  padding: clamp(5rem, 10vw, 9rem) clamp(1.5rem, 6vw, 6rem);
+}
+
+.mioki-feature-list {
+  border-top: 1px solid rgb(81 30 42 / 20%);
+}
+
+.mioki-feature-row {
+  align-items: center;
+  border-bottom: 1px solid rgb(81 30 42 / 20%);
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 2rem 1fr 1.5rem;
+  padding: 1.4rem 0;
+}
+
+.mioki-feature-number {
+  align-self: start;
+  color: #a66c70;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding-top: 0.28rem;
+}
+
+.mioki-feature-row h3 {
+  color: var(--mioki-burgundy);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.mioki-feature-row p {
+  color: var(--mioki-muted);
+  font-size: 0.83rem;
+  line-height: 1.65;
+  margin-top: 0.35rem;
+}
+
+.mioki-feature-row > svg {
+  color: #a66c70;
+  height: 1.2rem;
+  transition: transform 180ms ease;
+  width: 1.2rem;
+}
+
+.mioki-feature-row:hover > svg {
+  transform: translate(3px, 3px);
+}
+
+.mioki-contact {
+  align-items: center;
+  background:
+    radial-gradient(circle at 85% 12%, rgb(226 182 101 / 20%), transparent 25%),
+    var(--mioki-burgundy-deep);
+  color: var(--mioki-cream);
+  display: flex;
+  flex-direction: column;
+  margin-inline: clamp(0.75rem, 2.5vw, 2.5rem);
+  overflow: hidden;
+  padding: clamp(4rem, 9vw, 8rem) 1.5rem;
+  position: relative;
+  text-align: center;
+}
+
+.mioki-contact-orb {
+  border: 1px solid rgb(255 244 226 / 12%);
+  border-radius: 50%;
+  height: 29rem;
+  position: absolute;
+  right: -9rem;
+  top: -16rem;
+  width: 29rem;
+}
+
+.mioki-contact .mioki-section-label {
+  color: var(--mioki-gold);
+  position: relative;
+}
+
+.mioki-contact h2 {
+  color: var(--mioki-cream);
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  margin-top: 1.35rem;
+  position: relative;
+}
+
+.mioki-contact h2 em {
+  color: #edc3c6;
+}
+
+.mioki-contact-copy {
+  color: rgb(251 245 235 / 72%);
+  font-size: 0.95rem;
+  margin-top: 1.25rem;
+  position: relative;
+}
+
+.mioki-contact-actions {
+  justify-content: center;
+  position: relative;
+}
+
+.mioki-button-gold {
+  background: var(--mioki-gold);
+  color: var(--mioki-burgundy-deep);
+}
+
+.mioki-button-gold:hover {
+  background: #f0d093;
+}
+
+.mioki-contact-instagram {
+  border: 1px solid rgb(251 245 235 / 30%);
+  border-radius: 999px;
+  color: var(--mioki-cream);
+  font-size: 0.8rem;
+  font-weight: 750;
+  padding: 0.9rem 1.1rem;
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.mioki-contact-instagram:hover {
+  background: rgb(251 245 235 / 10%);
+  transform: translateY(-2px);
+}
+
+.mioki-contact-instagram svg {
+  height: 1.15rem;
+  width: 1.15rem;
+}
+
+.mioki-footer {
+  align-items: center;
+  color: var(--mioki-muted);
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-inline: auto;
+  max-width: 1440px;
+  padding: 1.2rem clamp(1.25rem, 5vw, 5rem);
+}
+
+.mioki-footer-brand {
+  color: var(--mioki-burgundy);
+  font-size: 0.9rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.mioki-footer-logo {
+  border-radius: 50%;
+  height: 2.7rem;
+  object-fit: cover;
+  width: 2.7rem;
+}
+
+.mioki-footer-brand small {
+  font-size: 0.48rem;
+}
+
+.mioki-footer > p {
+  font-size: 0.72rem;
+}
+
+.mioki-footer-socials {
+  align-items: center;
+  display: flex;
+  gap: 0.55rem;
+}
+
+.mioki-footer-socials a {
+  align-items: center;
+  border: 1px solid rgb(81 30 42 / 22%);
+  border-radius: 50%;
+  color: var(--mioki-burgundy);
+  display: inline-flex;
+  height: 2.5rem;
+  justify-content: center;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+  width: 2.5rem;
+}
+
+.mioki-footer-socials a:hover {
+  background: var(--mioki-burgundy);
+  color: var(--mioki-cream);
+  transform: translateY(-2px);
+}
+
+.mioki-footer-socials svg {
+  height: 1rem;
+  width: 1rem;
+}
+
+.mioki-whatsapp-float {
+  align-items: center;
+  animation: mioki-pulse 3.2s ease-in-out 1.5s infinite;
+  background: var(--mioki-burgundy);
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 999px;
+  bottom: 1.2rem;
+  box-shadow: 0 12px 35px rgb(57 38 28 / 27%);
+  color: var(--mioki-cream);
+  display: inline-flex;
+  font-size: 0.78rem;
+  font-weight: 800;
+  gap: 0.65rem;
+  padding: 0.85rem 1.1rem;
+  position: fixed;
+  right: 1.2rem;
+  text-decoration: none;
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
+  z-index: 40;
+}
+
+.mioki-whatsapp-float:hover {
+  background: #71323e;
+  transform: translateY(-3px);
+}
+
+.mioki-whatsapp-float svg {
+  height: 1.3rem;
+  width: 1.3rem;
+}
+
+.mioki-enter {
+  animation: mioki-enter 700ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.mioki-enter-1 {
+  animation-delay: 80ms;
+}
+
+.mioki-enter-2 {
+  animation-delay: 160ms;
+}
+
+.mioki-enter-3 {
+  animation-delay: 240ms;
+}
+
+.mioki-enter-4 {
+  animation-delay: 320ms;
+}
+
+.mioki-float {
+  animation: mioki-float 6s ease-in-out 800ms infinite;
+}
+
+.mioki-card,
+.mioki-step {
+  animation: mioki-enter 700ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.mioki-card {
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.mioki-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px rgb(73 51 41 / 8%);
+}
+
+.mioki-card:nth-child(2),
+.mioki-step:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.mioki-card:nth-child(3),
+.mioki-step:nth-child(3) {
+  animation-delay: 240ms;
+}
+
+.mioki-whatsapp {
+  animation: mioki-pulse 3.2s ease-in-out 1.5s infinite;
+}
+
+@keyframes mioki-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mioki-image-enter {
+  from {
+    opacity: 0.65;
+    transform: scale(1.045);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes mioki-card-arrive {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes mioki-orbit {
+  from {
+    transform: rotate(-28deg);
+  }
+  to {
+    transform: rotate(332deg);
+  }
+}
+
+@keyframes mioki-orbit-reverse {
+  from {
+    transform: rotate(38deg);
+  }
+  to {
+    transform: rotate(-322deg);
+  }
+}
+
+@keyframes mioki-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -9px;
+  }
+}
+
+@keyframes mioki-pulse {
+  0%,
+  78%,
+  100% {
+    box-shadow: 0 12px 35px rgb(57 38 28 / 25%);
+  }
+  84% {
+    box-shadow:
+      0 12px 35px rgb(57 38 28 / 25%),
+      0 0 0 8px rgb(213 163 51 / 18%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .mioki-header {
+    gap: 0.7rem;
+    padding-block: 0.8rem;
+  }
+
+  .mioki-brand-logo {
+    height: 2.8rem;
+    width: 2.8rem;
+  }
+
+  .mioki-brand strong {
+    font-size: 0.95rem;
+  }
+
+  .mioki-header {
+    flex-wrap: wrap;
+  }
+
+  .mioki-nav {
+    flex: 1 0 100%;
+    gap: 0;
+    justify-content: space-between;
+    order: 3;
+    padding: 0.15rem 0 0.35rem;
+  }
+
+  .mioki-nav a {
+    font-size: 0.72rem;
+  }
+
+  .mioki-header-cta {
+    font-size: 0.72rem;
+    padding: 0.65rem 0.85rem;
+  }
+
+  .mioki-hero,
+  .mioki-feature-section {
+    grid-template-columns: 1fr;
+  }
+
+  .mioki-hero {
+    min-height: 0;
+  }
+
+  .mioki-hero-copy {
+    border-radius: 1.2rem 1.2rem 0.3rem 0.3rem;
+    padding: 3.1rem clamp(1.5rem, 7vw, 3rem);
+  }
+
+  .mioki-hero h1 {
+    font-size: clamp(3.4rem, 14vw, 6rem);
+  }
+
+  .mioki-hero-art {
+    border-radius: 0.3rem 0.3rem 1.2rem 1.2rem;
+    min-height: 28rem;
+  }
+
+  .mioki-art-orbit {
+    height: 25rem;
+    width: 16rem;
+  }
+
+  .mioki-art-orbit-one {
+    height: 22rem;
+    width: 14rem;
+  }
+
+  .mioki-intro,
+  .mioki-details {
+    gap: 1.7rem;
+    grid-template-columns: 1fr;
+    padding-block: 4.5rem;
+  }
+
+  .mioki-intro h2,
+  .mioki-details h2 {
+    font-size: clamp(2.8rem, 11vw, 4.5rem);
+  }
+
+  .mioki-seasonal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mioki-seasonal-image {
+    aspect-ratio: 1.4;
+  }
+
+  .mioki-seasonal-copy {
+    padding: 1rem;
+  }
+
+  .mioki-feature-visual {
+    min-height: 25rem;
+  }
+
+  .mioki-feature-image-frame {
+    height: 22rem;
+    max-width: 24rem;
+    width: 78%;
+  }
+
+  .mioki-feature-copy {
+    padding: 3.5rem clamp(1.5rem, 7vw, 3rem);
+  }
+
+  .mioki-feature-copy h2 {
+    font-size: clamp(3.3rem, 13vw, 5.5rem);
+  }
+
+  .mioki-gallery {
+    padding-block: 4.5rem;
+  }
+
+  .mioki-gallery-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .mioki-gallery-heading h2 {
+    font-size: clamp(2.8rem, 11vw, 4.5rem);
+  }
+
+  .mioki-gallery-grid {
+    gap: 0.8rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mioki-category-nav {
+    margin-bottom: 2rem;
+    margin-inline: -0.25rem;
+    padding-inline: 0.25rem;
+  }
+
+  .mioki-category-nav a {
+    font-size: 0.68rem;
+    padding: 0.6rem 0.75rem;
+  }
+
+  .mioki-category + .mioki-category {
+    margin-top: 2.6rem;
+  }
+
+  .mioki-category-heading h3 {
+    font-size: 1.45rem;
+  }
+
+  .mioki-product-info {
+    padding-top: 0.65rem;
+  }
+
+  .mioki-product-info h4 {
+    font-size: 0.98rem;
+  }
+
+  .mioki-product-description {
+    font-size: 0.68rem;
+    min-height: 3.2rem;
+  }
+
+  .mioki-product-buy-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mioki-product-buy-row > strong {
+    font-size: 0.9rem;
+  }
+
+  .mioki-product-buy-row a {
+    align-self: stretch;
+  }
+
+  .mioki-product-tag {
+    font-size: 0.5rem;
+    left: 0.4rem;
+    padding: 0.4rem 0.45rem;
+    top: 0.4rem;
+  }
+
+  .mioki-contact {
+    padding-block: 4.5rem;
+  }
+
+  .mioki-contact h2 {
+    font-size: clamp(3rem, 12vw, 5.5rem);
+  }
+
+  .mioki-footer {
+    flex-wrap: wrap;
+    padding-bottom: 5rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .mioki-hero-actions,
+  .mioki-contact-actions {
+    align-items: stretch;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .mioki-button,
+  .mioki-contact-instagram {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .mioki-contact-instagram {
+    min-height: 3rem;
+  }
+
+  .mioki-art-caption {
+    font-size: 0.52rem;
+    left: 1rem;
+    right: 1rem;
+  }
+
+  .mioki-gallery {
+    padding-inline: 1.1rem;
+  }
+
+  .mioki-gallery-grid {
+    gap: 0.65rem;
+  }
+
+  .mioki-whatsapp-float {
+    bottom: 0.8rem;
+    padding: 0.8rem 1rem;
+    right: 0.8rem;
   }
 }

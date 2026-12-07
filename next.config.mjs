@@ -5,6 +5,9 @@ const basePath =
   isGitHubPages && repositoryName !== 'sebas010699.github.io' ? `/${repositoryName}` : ''
 
 const nextConfig = {
+  experimental: {
+    agentUpgrade: 'security',
+  },
   ...(isGitHubPages
     ? {
         output: 'export',

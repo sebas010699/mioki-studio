@@ -1,30 +1,21 @@
 import type { Metadata, Viewport } from 'next'
 
-import { CartProvider } from '@/components/cart-provider'
-import { CartDrawer } from '@/components/cart-drawer'
-import { WhatsAppButton } from '@/components/whatsapp-button'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Juli y Sebas | Joyería y accesorios exclusivos',
+  title: 'Mioki 3D | Objetos para tu día a día',
   description:
-    'Anillos y accesorios de diseño exclusivo. Piezas seleccionadas a mano, empaque de regalo y pedidos por WhatsApp con envío a toda Colombia.',
+    'Objetos que resuelven necesidades cotidianas. Home & office, organización y accesorios diseñados por Mioki 3D.',
 }
 
 export const viewport: Viewport = {
-  themeColor: '#213a2c',
+  themeColor: '#fbf5eb',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es">
-      <body className="font-sans antialiased">
-        <CartProvider>
-          {children}
-          <CartDrawer />
-          <WhatsAppButton />
-        </CartProvider>
-      </body>
+      <body className="font-sans antialiased">{children}</body>
     </html>
   )
 }
