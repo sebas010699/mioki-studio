@@ -3,7 +3,7 @@ import { ArrowDownRight } from 'lucide-react'
 
 import { siteAsset } from '@/lib/site'
 
-const snowflakes = Array.from({ length: 28 }, (_, index) => ({
+const snowflakes = Array.from({ length: 22 }, (_, index) => ({
   id: index,
   left: `${(index * 37) % 100}%`,
   delay: `${-((index * 17) % 240) / 10}s`,

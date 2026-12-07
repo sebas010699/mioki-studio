@@ -312,6 +312,7 @@ body {
   object-position: center;
   position: absolute;
   width: 100%;
+  z-index: 1;
 }
 
 .mioki-hero-art::before {
@@ -322,7 +323,7 @@ body {
   mask-image: linear-gradient(135deg, black, transparent 80%);
   opacity: 0.4;
   position: absolute;
-  z-index: 1;
+  z-index: 2;
 }
 
 .mioki-hero-art::after {
@@ -330,7 +331,7 @@ body {
   content: '';
   inset: 0;
   position: absolute;
-  z-index: 1;
+  z-index: 2;
 }
 
 .mioki-art-kicker {
