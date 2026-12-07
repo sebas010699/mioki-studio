@@ -17,7 +17,7 @@ pnpm dev
 
 En la primera publicación, selecciona **Settings → Pages → Build and deployment → Source → GitHub Actions** en el repositorio. Después, cada cambio en `main` se compila y publica automáticamente desde GitHub Actions. La página es estática; las consultas de productos se coordinan por WhatsApp:
 
-<https://sebas010699.github.io/mi-tienda-de-anillos/>
+<https://sebas010699.github.io/mioki-studio/>
 
 Las fotos de temporada están en `public/images/products/osito-navideno.png`, `set-navideno.png`, `arboles-navidenos.png` y `coleccion-navidad.png`. No se muestran los antiguos precios de anillos; las secciones de administración, inventario de Supabase y Google Sheets descritas abajo son herramientas internas heredadas y requieren actualizarse antes de usarse con el nuevo catálogo.
 
