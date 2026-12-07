@@ -21,7 +21,7 @@ export default function CheckoutPage() {
             className="size-12 rounded-full object-cover"
           />
           <span>
-            MIOKI <span className="text-sm font-semibold tracking-normal">3D</span>
+            MIOKI <span className="text-sm font-semibold tracking-normal">STUDIO</span>
           </span>
         </a>
         <a href="/" className="inline-flex items-center gap-2 text-sm font-medium text-[#511e2a] hover:opacity-65">

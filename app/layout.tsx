@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Mioki 3D | Objetos para tu día a día',
+  title: 'MIOKI STUDIO',
   description:
     'Objetos que resuelven necesidades cotidianas. Home & office, organización y accesorios diseñados por Mioki 3D.',
 }

@@ -53,7 +53,7 @@ export default function HomePage() {
   return (
     <main className="mioki-page overflow-hidden">
       <header className="mioki-header">
-        <a href="#inicio" className="mioki-brand" aria-label="Mioki 3D, inicio">
+        <a href="#inicio" className="mioki-brand" aria-label="MIOKI STUDIO, inicio">
           <Image
             src={siteAsset(logoImage)}
             alt="Logotipo Mioki"
@@ -64,7 +64,7 @@ export default function HomePage() {
           />
           <span>
             <strong>MIOKI</strong>
-            <small>3D STUDIO</small>
+            <small>STUDIO</small>
           </span>
         </a>
 
@@ -261,7 +261,7 @@ export default function HomePage() {
             height={48}
             className="mioki-footer-logo"
           />
-          <span>MIOKI <small>3D STUDIO</small></span>
+          <span>MIOKI <small>STUDIO</small></span>
         </a>
         <p>Ideas que toman forma.</p>
         <div className="mioki-footer-socials">

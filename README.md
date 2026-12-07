@@ -1,6 +1,6 @@
 # Mioki 3D
 
-Sitio de Mioki 3D para objetos que resuelven necesidades cotidianas: Home & office, organización y accesorios. La portada destaca el producto compartido por el usuario y dirige consultas a WhatsApp e Instagram: <https://www.instagram.com/mioki_3d/>.
+Sitio de MIOKI STUDIO para objetos que resuelven necesidades cotidianas: Home & office, organización y accesorios. La portada destaca los productos compartidos por el usuario y dirige consultas a WhatsApp e Instagram: <https://www.instagram.com/mioki_3d/>.
 
 El logo entregado para la marca se guarda en `public/images/brand/mioki-logo.png` y se usa en la portada.
 Las consultas y compras también pueden llegar por WhatsApp al `+57 318 540 4038`.
