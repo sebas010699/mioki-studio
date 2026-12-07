@@ -15,7 +15,7 @@ pnpm dev
 
 ## Publicación
 
-En la primera publicación, selecciona **Settings → Pages → Build and deployment → Source → GitHub Actions** en el repositorio. Después, cada cambio en `main` se compila y publica automáticamente desde GitHub Actions. La página es estática e incluye un carrito que conserva la selección en el dispositivo y prepara el pedido por WhatsApp. Como los precios y la disponibilidad no están configurados para el catálogo actual, se confirman por WhatsApp antes de cerrar la compra:
+En la primera publicación, selecciona **Settings → Pages → Build and deployment → Source → GitHub Actions** en el repositorio. Después, cada cambio en `main` se compila y publica automáticamente desde GitHub Actions. La página estática incluye una colección navideña con nieve animada (desactivada cuando se prefiere reducir el movimiento) y un carrito que conserva la selección en el dispositivo y prepara el pedido por WhatsApp. Como los precios y la disponibilidad no están configurados para el catálogo actual, se confirman por WhatsApp antes de cerrar la compra:
 
 <https://sebas010699.github.io/mioki-studio/>
 

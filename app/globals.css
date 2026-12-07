@@ -24,6 +24,17 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .mioki-snowfall {
+    display: none;
+  }
+
+  .mioki-holiday-character,
+  .mioki-holiday-sparkle {
+    animation: none;
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -1493,6 +1504,24 @@ body {
 }
 
 @media (max-width: 420px) {
+  .mioki-holiday-shelf {
+    gap: 1.4rem;
+    margin-inline: 0.55rem;
+  }
+
+  .mioki-holiday-character {
+    border-width: 3px;
+    padding: 0.25rem;
+  }
+
+  .mioki-holiday-character figcaption {
+    font-size: 0.58rem;
+  }
+
+  .mioki-snowflake {
+    font-size: 0.75rem !important;
+  }
+
   .mioki-hero-actions,
   .mioki-contact-actions {
     align-items: stretch;
@@ -1536,6 +1565,231 @@ body {
   display: flex;
   flex: 0 0 auto;
   gap: 0.65rem;
+}
+
+.mioki-snowfall {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: fixed;
+  z-index: 40;
+}
+
+.mioki-snowflake {
+  animation: mioki-snowfall linear infinite;
+  color: #fff;
+  left: 0;
+  opacity: 0;
+  position: absolute;
+  text-shadow: 0 1px 5px rgb(81 30 42 / 25%);
+  top: -1.5rem;
+  user-select: none;
+  will-change: transform;
+}
+
+.mioki-holiday-shelf {
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 82% 50%, rgb(153 76 88 / 30%), transparent 40%),
+    linear-gradient(115deg, #3d1720, #622936 62%, #491d28);
+  color: #fbf5eb;
+  display: grid;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  margin: 0 clamp(0.75rem, 2.5vw, 2.5rem);
+  min-height: 23rem;
+  overflow: hidden;
+  padding: clamp(2rem, 5vw, 4.5rem) clamp(1.5rem, 6vw, 6rem);
+  position: relative;
+}
+
+.mioki-holiday-shelf::before,
+.mioki-holiday-shelf::after {
+  border: 1px solid rgb(226 182 101 / 24%);
+  border-radius: 50%;
+  content: '';
+  height: 21rem;
+  pointer-events: none;
+  position: absolute;
+  right: -4rem;
+  top: -7rem;
+  transform: rotate(-24deg);
+  width: 35rem;
+}
+
+.mioki-holiday-shelf::after {
+  height: 27rem;
+  right: -7rem;
+  top: -10rem;
+  transform: rotate(27deg);
+  width: 40rem;
+}
+
+.mioki-holiday-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.mioki-holiday-copy > p {
+  color: #edc978;
+  font-size: 0.62rem;
+  font-weight: 850;
+  letter-spacing: 0.2em;
+  margin: 0;
+}
+
+.mioki-holiday-copy h2 {
+  color: #fbf5eb;
+  font-size: clamp(2.4rem, 4.8vw, 4.6rem);
+  font-weight: 850;
+  letter-spacing: -0.075em;
+  line-height: 0.97;
+  margin: 1.1rem 0 0;
+}
+
+.mioki-holiday-copy h2 em {
+  color: #edc3c6;
+  font-family: var(--font-serif);
+  font-weight: 500;
+}
+
+.mioki-holiday-copy > span {
+  color: rgb(251 245 235 / 75%);
+  display: block;
+  font-size: 0.86rem;
+  line-height: 1.8;
+  margin-top: 1rem;
+  max-width: 26rem;
+}
+
+.mioki-holiday-copy > a {
+  align-items: center;
+  border-bottom: 1px solid rgb(237 201 120 / 60%);
+  color: #f3d996;
+  display: inline-flex;
+  font-size: 0.76rem;
+  font-weight: 750;
+  gap: 0.6rem;
+  margin-top: 1.3rem;
+  padding-bottom: 0.35rem;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.mioki-holiday-copy > a:hover {
+  color: #fff;
+}
+
+.mioki-holiday-copy > a svg {
+  height: 1rem;
+  width: 1rem;
+}
+
+.mioki-holiday-characters {
+  align-items: center;
+  display: flex;
+  gap: clamp(0.5rem, 1.6vw, 1.5rem);
+  justify-content: center;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.mioki-holiday-character {
+  animation: mioki-character-float 4s ease-in-out infinite;
+  background: #fbf5eb;
+  border: 4px solid rgb(255 255 255 / 55%);
+  box-shadow: 0 15px 40px rgb(24 9 13 / 25%);
+  flex: 1 1 0;
+  margin: 0;
+  max-width: 12.5rem;
+  overflow: hidden;
+  padding: 0.35rem;
+  transform: rotate(-4deg);
+}
+
+.mioki-holiday-character-2 {
+  animation-delay: -1.3s;
+  transform: translateY(-1.1rem) rotate(3deg);
+}
+
+.mioki-holiday-character-3 {
+  animation-delay: -2.6s;
+  transform: rotate(-2deg);
+}
+
+.mioki-holiday-character img {
+  aspect-ratio: 0.9;
+  display: block;
+  height: auto;
+  object-fit: cover;
+  width: 100%;
+}
+
+.mioki-holiday-character figcaption {
+  color: #511e2a;
+  font-family: var(--font-serif);
+  font-size: clamp(0.62rem, 1vw, 0.84rem);
+  padding: 0.55rem 0.25rem 0.35rem;
+  text-align: center;
+}
+
+.mioki-holiday-sparkle {
+  animation: mioki-holiday-twinkle 2.4s ease-in-out infinite;
+  color: #edc978;
+  position: absolute;
+}
+
+.mioki-holiday-sparkle-one {
+  font-size: 2rem;
+  right: 3%;
+  top: 2%;
+}
+
+.mioki-holiday-sparkle-two {
+  animation-delay: -1.2s;
+  bottom: 3%;
+  font-size: 1.5rem;
+  left: 4%;
+}
+
+@keyframes mioki-snowfall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -5vh, 0) rotate(0);
+  }
+  12% {
+    opacity: 0.78;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(48px, 110vh, 0) rotate(240deg);
+  }
+}
+
+@keyframes mioki-character-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -9px;
+  }
+}
+
+@keyframes mioki-holiday-twinkle {
+  0%,
+  100% {
+    opacity: 0.55;
+    scale: 0.85;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.12;
+  }
 }
 
 .mioki-cart-button {
@@ -2070,9 +2324,32 @@ body {
   .mioki-store-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .mioki-holiday-shelf {
+    gap: 2rem;
+  }
 }
 
 @media (max-width: 760px) {
+  .mioki-holiday-shelf {
+    grid-template-columns: 1fr;
+    padding: 2.5rem clamp(1.2rem, 6vw, 3rem);
+  }
+
+  .mioki-holiday-copy h2 {
+    font-size: clamp(2.6rem, 10vw, 4rem);
+  }
+
+  .mioki-holiday-characters {
+    margin-inline: auto;
+    max-width: 34rem;
+    width: 100%;
+  }
+
+  .mioki-holiday-character-2 {
+    translate: 0 -0.6rem;
+  }
+
   .mioki-header-actions {
     gap: 0.4rem;
   }

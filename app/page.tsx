@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { INSTAGRAM_URL, whatsappLink } from '@/lib/contact'
 import { InstagramIcon, WhatsAppIcon } from '@/lib/social-icons'
 import { siteAsset } from '@/lib/site'
+import { ChristmasCharacterShelf, ChristmasSnowfall } from '@/components/christmas-atmosphere'
 import {
   MiokiCartButton,
   MiokiProductCatalog,
@@ -32,6 +33,8 @@ const features = [
 
 export default function HomePage() {
   return (
+    <>
+    <ChristmasSnowfall />
     <main className="mioki-page overflow-hidden">
       <header className="mioki-header">
         <a href="#inicio" className="mioki-brand" aria-label="MIOKI STUDIO, inicio">
@@ -125,6 +128,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <ChristmasCharacterShelf />
 
       <section id="universo" className="mioki-intro">
         <div className="mioki-intro-heading">
@@ -237,5 +242,6 @@ export default function HomePage() {
         <span>WhatsApp</span>
       </a>
     </main>
+    </>
   )
 }
